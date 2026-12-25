@@ -19,6 +19,7 @@
 .catpair{display:flex;justify-content:center;gap:18px;margin:6px 0 14px}.catpair figure{margin:0;text-align:center;font-weight:800}.catpair img{display:block;width:124px;height:124px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);margin-bottom:6px}
 .says{display:flex;align-items:center;gap:14px;margin:0 0 16px}.says.right{flex-direction:row-reverse}.says img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);flex:none}.bubble{position:relative;background:var(--soft);border-radius:18px;padding:12px 15px;font-size:17px;line-height:1.35}.bubble b{display:block;font-size:13px;color:var(--green)}.bubble:before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;background:inherit;transform:rotate(45deg)}.right .bubble:before{left:auto;right:-7px}
 .step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}.step .num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--green);font-weight:850}.step p{margin-top:2px;font-size:15px}
+.casehelp{margin-bottom:18px}.chrow{display:grid;grid-template-columns:72px 1fr;align-items:center;padding:9px 0;border-bottom:1px solid var(--soft)}.chhead{font-size:13px;font-weight:750;padding-top:0}.chnum{font-size:20px;color:var(--green)}
 </style>
 </head>
 <body><main id="app" class="app"></main><nav id="nav" class="navbar" aria-label="Hoofdnavigatie"></nav><dialog id="modal"></dialog><div id="toast" class="toast hidden" role="status"></div>
@@ -334,6 +335,10 @@ function guideQuestions(focus,count){
  while(qs.length<count){const k=pick(kinds),left=GUIDE.filter(x=>x[0]===k&&!used.has(x[2]));if(!left.length)continue;const x=pick(left);used.add(x[2]);qs.push(...guidePair(x))}
  return qs.slice(0,count);
 }
+function caseHelp(){
+ const rows=[["1e","Wie doet iets?","Onderwerp"],["2e","Van wie?","Bezit"],["3e","Aan wie of voor wie?","Meewerkend voorwerp"],["4e","Wie of wat ondergaat de handeling?","Lijdend voorwerp"]];
+ return '<div class="casehelp"><div class="chrow chhead"><span>Naamval</span><span>Vraag die je stelt</span></div>'+rows.map(([n,q,w])=>'<div class="chrow"><b class="chnum">'+n+'</b><span><b>'+q+'</b><br><span class="small">'+w+'</span></span></div>').join("")+'<p class="small" style="margin-top:8px"><b>Let op:</b> staat er een voorzetsel, dan beslist dat. Na <b>für</b> (voor) komt dus altijd de 4e.</p></div>';
+}
 function stepPlan(){
  const step=(n,q,a)=>'<div class="step"><span class="num">'+n+'</span><div><b>'+q+'</b><p>'+a+'</p></div></div>';
  return '<p class="small" style="margin-bottom:12px">Loop de vragen van boven naar beneden af. Bij de eerste <b>ja</b> ben je klaar.</p>'
@@ -403,7 +408,7 @@ document.addEventListener("click",e=>{let b=e.target.closest("[data-action]");if
  case "next":next();break;
  case "exit":pauseGame();go("play");toast("Ronde opgeslagen");break;
  case "hint":$("#hint").classList.toggle("hidden");break;
- case "reference":modal.innerHTML='<div class="dialoghead"><h2>Spiekbriefje</h2><button class="iconbtn" data-action="close" aria-label="Sluiten">×</button></div>'+({guide:stepPlan()+'<div style="height:14px"></div>'+prepReference(),detective:stepPlan()+'<div style="height:14px"></div>'+reference(),prep:prepReference()+'<div style="height:14px"></div>'+reference(),poss:possReference()}[run?.qs[run.i]?.mode]||reference());modal.showModal();break;
+ case "reference":modal.innerHTML='<div class="dialoghead"><h2>Spiekbriefje</h2><button class="iconbtn" data-action="close" aria-label="Sluiten">×</button></div>'+caseHelp()+({guide:stepPlan()+'<div style="height:14px"></div>'+prepReference(),detective:stepPlan()+'<div style="height:14px"></div>'+reference(),prep:prepReference()+'<div style="height:14px"></div>'+reference(),poss:possReference()}[run?.qs[run.i]?.mode]||reference());modal.showModal();break;
  case "again":start(run.mode,run.level,run.type,s.roundSize);break;
  case "toggle":s[v]=!s[v];save();settings();break;
  case "reset":if(confirm("Alle scores en voortgang op dit apparaat wissen?")){stopTimer();s=defaults();run=null;save();applyTheme();modal.close();go("home");toast("Voortgang gewist")}break;
