@@ -23,12 +23,47 @@ const DEF=[["der","die","das","die"],["den","die","das","die"],["dem","der","dem
 const EXPL=["Het onderwerp: wie of wat doet iets?","Het lijdend voorwerp: wie of wat ondergaat de handeling?","Het meewerkend voorwerp: aan of voor wie? Sommige werkwoorden en voorzetsels eisen de 3e naamval.","De bezitsvorm: van wie of van wat is iets?"];
 const EXAMPLE=["Der Hund schläft. (De hond slaapt.)","Ich sehe den Hund. (Ik zie de hond.)","Ich helfe dem Hund. (Ik help de hond.)","Das Spielzeug des Hundes. (Het speelgoed van de hond.)"];
 const LEVELS=[["1e naamval","Onderwerp herkennen",[0]],["2e naamval","Bezit en relaties",[3]],["3e naamval","Meewerkend voorwerp",[2]],["4e naamval","Lijdend voorwerp",[1]],["Alle naamvallen","Alles door elkaar",[0,1,2,3]],["Voorzetsels","Vaste en wisselvoorzetsels",[1,2,3]],["Grammatik-Meister","Gemengde, langere zinnen",[0,1,2,3]]];
-const MODES={article:{emoji:"🥨",title:"Artikel-Restaurant",desc:"Kies het juiste lidwoord."},detective:{emoji:"🔎",title:"Der Detektiv",desc:"Herken de naamval."},puzzle:{emoji:"🧩",title:"Grammatik-Puzzle",desc:"Vul het naamvallenschema."},blitz:{emoji:"⚡",title:"Blitzrunde",desc:"60 seconden op de klok."},boss:{emoji:"🐉",title:"Der Endgegner",desc:"12 gemengde uitdagingen."},review:{emoji:"🌱",title:"Slim herhalen",desc:"Oefen eerdere fouten."}};
+const MODES={article:{emoji:"⛳",title:"Artikel-Golfshop",desc:"Shop met het juiste lidwoord."},detective:{emoji:"🔎",title:"Der Detektiv",desc:"Herken de naamval."},puzzle:{emoji:"🧩",title:"Grammatik-Puzzle",desc:"Vul het naamvallenschema."},blitz:{emoji:"⚡",title:"Blitzrunde",desc:"60 seconden op de klok."},boss:{emoji:"🐉",title:"Der Endgegner",desc:"12 gemengde uitdagingen."},review:{emoji:"🌱",title:"Slim herhalen",desc:"Oefen eerdere fouten."}};
 // Elk zelfstandig naamwoord heeft expliciete vormen: nominatief, genitief, datief indien afwijkend.
 const NOUNS=[
 ["m","Hund","hond","Hundes","Hunde","Hunden","animal"],["m","Kater","kater","Katers","Kater","Katern","animal"],["m","Fuchs","vos","Fuchses","Füchse","Füchsen","animal"],["m","Bär","beer","Bären","Bären","Bären","animal","Bären"],["m","Lehrer","leraar","Lehrers","Lehrer","Lehrern","person"],["m","Koch","kok","Kochs","Köche","Köchen","person"],["m","Freund","vriend","Freundes","Freunde","Freunden","person"],["m","Opa","opa","Opas","Opas","Opas","person"],["m","Bus","bus","Busses","Busse","Bussen","thing"],["m","Kuchen","taart","Kuchens","Kuchen","Kuchen","thing"],["m","Schlüssel","sleutel","Schlüssels","Schlüssel","Schlüsseln","thing"],["m","Tisch","tafel","Tisches","Tische","Tischen","thing"],
 ["f","Katze","kat","Katze","Katzen","Katzen","animal"],["f","Maus","muis","Maus","Mäuse","Mäusen","animal"],["f","Ente","eend","Ente","Enten","Enten","animal"],["f","Frau","vrouw","Frau","Frauen","Frauen","person"],["f","Lehrerin","lerares","Lehrerin","Lehrerinnen","Lehrerinnen","person"],["f","Freundin","vriendin","Freundin","Freundinnen","Freundinnen","person"],["f","Oma","oma","Oma","Omas","Omas","person"],["f","Tasche","tas","Tasche","Taschen","Taschen","thing"],["f","Lampe","lamp","Lampe","Lampen","Lampen","thing"],["f","Schokolade","chocolade","Schokolade","Schokoladen","Schokoladen","thing"],["f","Blume","bloem","Blume","Blumen","Blumen","thing"],["f","Tür","deur","Tür","Türen","Türen","thing"],
 ["n","Kind","kind","Kindes","Kinder","Kindern","person"],["n","Mädchen","meisje","Mädchens","Mädchen","Mädchen","person"],["n","Pferd","paard","Pferdes","Pferde","Pferden","animal"],["n","Kaninchen","konijn","Kaninchens","Kaninchen","Kaninchen","animal"],["n","Buch","boek","Buches","Bücher","Büchern","thing"],["n","Auto","auto","Autos","Autos","Autos","thing"],["n","Brot","brood","Brotes","Brote","Broten","thing"],["n","Glas","glas","Glases","Gläser","Gläsern","thing"],["n","Haus","huis","Hauses","Häuser","Häusern","thing"],["n","Fahrrad","fiets","Fahrrads","Fahrräder","Fahrrädern","thing"],["n","Handy","mobiele telefoon","Handys","Handys","Handys","thing"],["n","Geschenk","cadeau","Geschenks","Geschenke","Geschenken","thing"]
+];
+// Woorden voor de Artikel-Golfshop: zelfde opbouw als NOUNS, met place voor plekken in de winkel.
+const GOLF=[
+["m","Golfball","golfbal","Golfballs","Golfbälle","Golfbällen","thing"],
+["m","Schläger","golfclub","Schlägers","Schläger","Schlägern","thing"],
+["m","Golfschuh","golfschoen","Golfschuhs","Golfschuhe","Golfschuhen","thing"],
+["m","Handschuh","handschoen","Handschuhs","Handschuhe","Handschuhen","thing"],
+["m","Putter","putter","Putters","Putter","Puttern","thing"],
+["m","Trolley","golftrolley","Trolleys","Trolleys","Trolleys","thing"],
+["m","Regenschirm","paraplu","Regenschirms","Regenschirme","Regenschirmen","thing"],
+["f","Golftasche","golftas","Golftasche","Golftaschen","Golftaschen","thing"],
+["f","Kappe","pet","Kappe","Kappen","Kappen","thing"],
+["f","Golfhose","golfbroek","Golfhose","Golfhosen","Golfhosen","thing"],
+["f","Jacke","jas","Jacke","Jacken","Jacken","thing"],
+["f","Sonnenbrille","zonnebril","Sonnenbrille","Sonnenbrillen","Sonnenbrillen","thing"],
+["n","Golftee","tee","Golftees","Golftees","Golftees","thing"],
+["n","Poloshirt","polo","Poloshirts","Poloshirts","Poloshirts","thing"],
+["n","Handtuch","handdoek","Handtuchs","Handtücher","Handtüchern","thing"],
+["n","Eisen","ijzer (golfclub)","Eisens","Eisen","Eisen","thing"],
+["n","Golfset","golfset","Golfsets","Golfsets","Golfsets","thing"],
+["m","Verkäufer","verkoper","Verkäufers","Verkäufer","Verkäufern","person"],
+["m","Golfer","golfer","Golfers","Golfer","Golfern","person"],
+["m","Trainer","trainer","Trainers","Trainer","Trainern","person"],
+["m","Kunde","klant","Kunden","Kunden","Kunden","person","Kunden"],
+["f","Verkäuferin","verkoopster","Verkäuferin","Verkäuferinnen","Verkäuferinnen","person"],
+["f","Golferin","golfster","Golferin","Golferinnen","Golferinnen","person"],
+["f","Trainerin","trainster","Trainerin","Trainerinnen","Trainerinnen","person"],
+["n","Mitglied","lid","Mitglieds","Mitglieder","Mitgliedern","person"],
+["n","Mädchen","meisje","Mädchens","Mädchen","Mädchen","person"],
+["m","Spiegel","spiegel","Spiegels","Spiegel","Spiegeln","place"],
+["m","Eingang","ingang","Eingangs","Eingänge","Eingängen","place"],
+["f","Kasse","kassa","Kasse","Kassen","Kassen","place"],
+["f","Umkleidekabine","paskamer","Umkleidekabine","Umkleidekabinen","Umkleidekabinen","place"],
+["n","Regal","schap","Regals","Regale","Regalen","place"],
+["n","Schaufenster","etalage","Schaufensters","Schaufenster","Schaufenstern","place"]
 ];
 const LOCATIONS=["Tisch","Tür","Lampe","Haus","Auto","Bus","Buch","Tasche","Fahrrad"];
 const $=s=>document.querySelector(s), app=$("#app"), nav=$("#nav"), modal=$("#modal");
@@ -67,9 +102,24 @@ function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)ret
 function nounForm(n,c,plural){return plural?(c===2?n[5]:n[4]):c===3?n[3]:(c===1||c===2)&&n[7]?n[7]:n[1]}
 function dayKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 function recordDay(){let today=dayKey();if(s.date===today)return;let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);s.days=s.date===dayKey(yesterday)?s.days+1:1;s.date=today}
+function golfContext(c,plural,level,location){
+ const kindIs=(...k)=>pick(GOLF.filter(x=>k.includes(x[6])));
+ if(c===0){const n=kindIs("thing","person"),where=n[6]==="thing"?"im Angebot":"im Golfshop",is=plural?"sind":"ist";return level===6?{n,pre:"Heute "+is+" ",post:" "+where+".",reason:"Het gemarkeerde zinsdeel is het onderwerp van de zin."}:{n,pre:"",post:" "+is+" "+where+".",reason:"Het gemarkeerde zinsdeel is het onderwerp van de zin."}}
+ if(location){
+  if(c===1)return Math.random()<.5?{n:kindIs("person"),pre:"Das Geschenk ist für ",post:".",reason:"Für krijgt altijd de 4e naamval."}:{n:kindIs("place"),pre:"Ich stelle die Golftasche neben ",post:".",reason:"Neben is een wisselvoorzetsel. Hier verplaatst de tas zich naar een plek: wohin? → 4e naamval."};
+  if(c===2)return Math.random()<.5?{n:kindIs("place","person"),pre:"Ich stehe neben ",post:".",reason:"Neben is een wisselvoorzetsel. Hier sta ik op een plek: wo? → 3e naamval."}:{n:kindIs("person"),pre:"Ich spiele heute mit ",post:".",reason:"Mit krijgt altijd de 3e naamval."};
+  return {n:kindIs("thing"),pre:"Wegen ",post:" gehe ich in den Golfshop.",reason:"Wegen wordt in de standaardtaal met de 2e naamval gebruikt."};
+ }
+ const n=kindIs("thing","person"),thing=n[6]==="thing";let ctx;
+ if(c===1)ctx=pick(thing?[["Ich kaufe ",".","Het gemarkeerde zinsdeel is het lijdend voorwerp van kaufen."],["Wir suchen ",".","Het gemarkeerde zinsdeel is het lijdend voorwerp van suchen."],["Ich bezahle ",".","Het gemarkeerde zinsdeel is het lijdend voorwerp van bezahlen."]]:[["Ich sehe ",".","Het gemarkeerde zinsdeel is het lijdend voorwerp van sehen."],["Ich frage ",".","Fragen krijgt in het Duits de 4e naamval."],["Wir suchen ",".","Het gemarkeerde zinsdeel is het lijdend voorwerp van suchen."]]);
+ else if(c===2)ctx=thing?["Ich bin mit "," zufrieden.","Mit krijgt altijd de 3e naamval."]:pick([["Ich helfe ",".","Helfen vereist de 3e naamval."],["Ich danke ",".","Danken vereist de 3e naamval."],["Ich zeige "," den neuen Putter.","Aan wie laat ik de putter zien? Dat is het meewerkend voorwerp: 3e naamval."]]);
+ else ctx=pick(thing?[["Der Preis "," ist hoch.","Van wat is de prijs? Dit is de 2e naamval."],["Die Farbe "," gefällt mir.","Van wat is de kleur? Dit is de 2e naamval."],["Die Marke "," ist bekannt.","Van wat is het merk? Dit is de 2e naamval."]]:[["Das ist die Golftasche ",".","Van wie is de golftas? Dit is de 2e naamval."],["Ich kenne den Namen ",".","Van wie is de naam? Dit is de 2e naamval."]]);
+ return {n,pre:ctx[0],post:ctx[1],reason:ctx[2]};
+}
 function makeQuestion(mode,level,type,used=[]){
  if(mode==="review"&&s.mistakes.length){let available=s.mistakes.filter(x=>!used.includes(x.id));if(available.length)return {...pick(available)}}
  if(["article","detective","puzzle"].includes(mode)&&Math.random()<.22){let retry=s.mistakes.filter(x=>x.mode===mode&&LEVELS[level][2].includes(x.c)&&(type==="mixed"||x.t===type)&&!used.includes(x.id));if(retry.length)return {...pick(retry)}}
+ const golf=mode==="article";
  if(mode==="boss"||mode==="review")mode=pick(["article","detective","puzzle"]);
  if(mode==="blitz")mode=pick(["article","article","detective","puzzle"]);
  let c=pick(LEVELS[level][2]), n=pick(NOUNS), plural=type!=="indef"&&Math.random()<.23, t=type==="mixed"?(plural?"def":pick(["def","indef"])):type;
@@ -81,7 +131,8 @@ function makeQuestion(mode,level,type,used=[]){
    return {id:["puzzle",c,g,t].join("|"),mode,c,g,t,answer,prompt:"Welk lidwoord hoort in dit vakje?",text:CASES[c]+" · "+GNAME[g],note:t==="def"?"Bepaald lidwoord (der-groep)":"Onbepaald lidwoord (ein-groep)",opts:options(c,g,t,answer),why:CASES[c]+" + "+GNAME[g]+" → "+answer+".",hint:"Kijk naar de kruising van naamval en geslacht in het schema."}
  }
  let kind=n[6];
- if(location&&c!==0){
+ if(golf){({n,pre,post,reason}=golfContext(c,plural,level,location))}
+ else if(location&&c!==0){
    if(c===1){if(Math.random()<.5){pre="Ein Brief ist für ";reason="Für krijgt altijd de 4e naamval."}else{n=pick(NOUNS.filter(x=>LOCATIONS.includes(x[1])));pre="Ich stelle die Tasche neben ";reason="Neben is een wisselvoorzetsel. Hier verplaatst de tas zich naar een plek: wohin? → 4e naamval."}}
    if(c===2){if(Math.random()<.5){n=pick(NOUNS.filter(x=>LOCATIONS.includes(x[1])||x[6]==="person"));pre="Ich sitze neben ";reason="Neben is een wisselvoorzetsel. Hier zit ik op een plek: wo? → 3e naamval."}else{n=pick(NOUNS.filter(x=>["Bus","Auto","Fahrrad"].includes(x[1])||x[6]==="person"));pre="Ich komme mit ";reason="Mit krijgt altijd de 3e naamval."}}
    if(c===3){n=pick(NOUNS.filter(x=>["Bus","Auto","Fahrrad","Handy"].includes(x[1])));pre="Wegen ";post=" komme ich später.";reason="Wegen wordt in de standaardtaal met de 2e naamval gebruikt."}

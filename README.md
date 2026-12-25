@@ -24,7 +24,7 @@ De officiële GitHub-handleiding: https://docs.github.com/en/pages/getting-start
 
 ## Spelvormen
 
-- **Artikel-Restaurant:** kies het juiste lidwoord.
+- **Artikel-Golfshop:** kies het juiste lidwoord in zinnen over golf en winkelen.
 - **Der Detektiv:** herken de naamval van het gemarkeerde zinsdeel.
 - **Grammatik-Puzzle:** vul een vakje uit het naamvallenschema aan.
 - **Blitzrunde:** beantwoord zo veel mogelijk vragen binnen 60 seconden.
