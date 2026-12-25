@@ -29,6 +29,8 @@ De officiële GitHub-handleiding: https://docs.github.com/en/pages/getting-start
 - **Grammatik-Puzzle:** vul een vakje uit het naamvallenschema aan.
 - **Blitzrunde:** beantwoord zo veel mogelijk vragen binnen 60 seconden.
 - **Der Endgegner:** 12 gemengde uitdagingen.
+- **Extra oefenen – Voorzetsels:** vaste voorzetsels en wisselvoorzetsels.
+- **Extra oefenen – Mein, dein, kein:** de juiste uitgang per naamval.
 - **Slim herhalen:** oefen eerder fout beantwoorde vragen opnieuw.
 
 De app gebruikt de Nederlandse schoolvolgorde: 1e (onderwerp), 2e (bezit), 3e (meewerkend voorwerp), 4e (lijdend voorwerp).
