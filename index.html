@@ -137,12 +137,14 @@ function catContext(c,plural,level,location){
 function makeQuestion(mode,level,type,used=[]){
  if(EXTRA.includes(mode))return extraQuestion(mode,type,used);
  if(mode==="review"&&s.mistakes.length){let available=s.mistakes.filter(x=>!used.includes(x.id));if(available.length)return {...pick(available)}}
- if(["article","detective","puzzle"].includes(mode)&&Math.random()<.22){let retry=s.mistakes.filter(x=>x.mode===mode&&LEVELS[level][2].includes(x.c)&&(type==="mixed"||x.t===type)&&!used.includes(x.id));if(retry.length)return {...pick(retry)}}
+ if(["article","detective","puzzle"].includes(mode)&&Math.random()<.22){let retry=s.mistakes.filter(x=>x.mode===mode&&(mode==="detective"||LEVELS[level][2].includes(x.c))&&(type==="mixed"||x.t===type)&&!used.includes(x.id));if(retry.length)return {...pick(retry)}}
  const golf=mode==="article";
  if(mode==="boss"||mode==="review")mode=pick(["article","detective","puzzle"]);
  if(mode==="blitz")mode=pick(["article","article","detective","puzzle"]);
  let c=pick(LEVELS[level][2]), n=pick(NOUNS), plural=type!=="indef"&&Math.random()<.23, t=type==="mixed"?(plural?"def":pick(["def","indef"])):type;
  if(t==="indef")plural=false;
+ // Naamval raden heeft alleen zin als alle vier voorkomen; de naamval van het level komt het vaakst.
+ if(mode==="detective"&&level<4&&Math.random()<.6)c=pick([0,1,2,3].filter(x=>!LEVELS[level][2].includes(x)));
  let g=plural?"p":n[0], pre="",post=".",reason="", hint="", location=level===5||(level===6&&Math.random()<.4);
  if(mode==="puzzle"){
    c=pick(LEVELS[level][2]);g=pick(t==="indef"?G.slice(0,3):G);
