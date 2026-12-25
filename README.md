@@ -29,6 +29,7 @@ De officiële GitHub-handleiding: https://docs.github.com/en/pages/getting-start
 - **Grammatik-Puzzle:** vul een vakje uit het naamvallenschema aan.
 - **Blitzrunde:** beantwoord zo veel mogelijk vragen binnen 60 seconden.
 - **Der Endgegner:** 12 gemengde uitdagingen.
+- **Stap voor stap:** eerst bedenken waarom, dan pas welke naamval, met Nederlandse vertaling.
 - **Extra oefenen – Voorzetsels:** vaste voorzetsels en wisselvoorzetsels.
 - **Extra oefenen – Mein, dein, kein:** de juiste uitgang per naamval.
 - **Slim herhalen:** oefen eerder fout beantwoorde vragen opnieuw.
